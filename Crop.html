@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropCare  - Complete Farming Assistant</title>
+    <link rel="stylesheet" href="Crop.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i> CropCare 
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#seasons">Seasons</a></li>
+                    <li><a href="#pest">Pest Detection</a></li>
+                    <li><a href="#fertilizer">Fertilizers</a></li>
+                    <li><a href="#weather">Weather</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your Complete Farming Solution</h1>
+            <p>Identify pests, get season-wise crop advice, fertilizer recommendations, weather updates & cost analysis</p>
+            <button class="cta-btn" onclick="scrollTo('pest')">Detect Pests Now <i class="fas fa-camera"></i></button>
+        </div>
+    </section>
+
+    <!-- Season Guide -->
+    <section id="seasons" class="season-section">
+        <div class="container">
+            <h2>Season-Wise Crop Recommendations</h2>
+            <div class="season-grid">
+                <div class="season-card kharif" data-season="Kharif">
+                    <i class="fas fa-cloud-rain"></i>
+                    <h3>Kharif (June-Oct)</h3>
+                    <ul>
+                        <li>🌾 Rice</li>
+                        <li>🌽 Maize</li>
+                        <li>☕ Cotton</li>
+                        <li>🍚 Sugarcane</li>
+                        <li>🥜 Groundnut</li>
+                    </ul>
+                    <div class="cost-info">
+                        <strong>Est. Cost: ₹25,000-40,000/acre</strong>
+                    </div>
+                </div>
+                <div class="season-card rabi" data-season="Rabi">
+                    <i class="fas fa-snowflake"></i>
+                    <h3>Rabi (Nov-Apr)</h3>
+                    <ul>
+                        <li>🌾 Wheat</li>
+                        <li>🌱 Barley</li>
+                        <li>🌿 Mustard</li>
+                        <li>🌰 Gram</li>
+                        <li>🌽 Pea</li>
+                    </ul>
+                    <div class="cost-info">
+                        <strong>Est. Cost: ₹30,000-50,000/acre</strong>
+                    </div>
+                </div>
+                <div class="season-card zaid" data-season="Zaid">
+                    <i class="fas fa-sun"></i>
+                    <h3>Zaid (Mar-Jun)</h3>
+                    <ul>
+                        <li>🍉 Watermelon</li>
+                        <li>🥒 Cucumber</li>
+                        <li>🍈 Muskmelon</li>
+                        <li>🌶️ Chilli</li>
+                    </ul>
+                    <div class="cost-info">
+                        <strong>Est. Cost: ₹20,000-35,000/acre</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pest Detection -->
+    <section id="pest" class="pest-section">
+        <div class="container">
+            <h2><i class="fas fa-bug"></i> AI Pest Detection</h2>
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                    <p>Drag & drop or click to upload crop photo</p>
+                    <small>Supports JPG, PNG (Max 5MB)</small>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+                <img id="preview" class="preview" hidden>
+                <button id="analyzeBtn" class="analyze-btn" hidden>
+                    <i class="fas fa-search"></i> Analyze for Pests
+                </button>
+            </div>
+
+            <div id="loading" class="loading" hidden>
+                <div class="spinner"></div>
+                <p>AI is analyzing your crop...</p>
+            </div>
+
+            <div id="result" class="result" hidden></div>
+        </div>
+    </section>
+
+    <!-- Fertilizer Guide -->
+    <section id="fertilizer" class="fertilizer-section">
+        <div class="container">
+            <h2><i class="fas fa-flask"></i> Fertilizer Recommendations</h2>
+            <div class="fertilizer-grid">
+                <div class="fert-card" data-type="npk">
+                    <i class="fas fa-seedling"></i>
+                    <h3>NPK Fertilizers</h3>
+                    <div class="fert-details">
+                        <p><strong>14-28-14</strong> - Rice, Wheat</p>
+                        <p><strong>Cost:</strong> ₹1,200/50kg</p>
+                        <p><strong>Dose:</strong> 50kg/acre</p>
+                    </div>
+                </div>
+                <div class="fert-card" data-type="urea">
+                    <i class="fas fa-industry"></i>
+                    <h3>Urea (46-0-0)</h3>
+                    <div class="fert-details">
+                        <p>Best for vegetative growth</p>
+                        <p><strong>Cost:</strong> ₹268/45kg</p>
+                        <p><strong>Dose:</strong> 40-60kg/acre</p>
+                    </div>
+                </div>
+                <div class="fert-card" data-type="dap">
+                    <i class="fas fa-pills"></i>
+                    <h3>DAP (18-46-0)</h3>
+                    <div class="fert-details">
+                        <p>Root development & flowering</p>
+                        <p><strong>Cost:</strong> ₹1,350/50kg</p>
+                        <p><strong>Dose:</strong> 50kg/acre</p>
+                    </div>
+                </div>
+                <div class="fert-card" data-type="organic">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Organic Manure</h3>
+                    <div class="fert-details">
+                        <p>Vermi Compost, FYM</p>
+                        <p><strong>Cost:</strong> ₹8-12/kg</p>
+                        <p><strong>Dose:</strong> 2-5 tons/acre</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather -->
+    <section id="weather" class="weather-section">
+        <div class="container">
+            <h2><i class="fas fa-cloud-sun"></i> Weather Updates</h2>
+            <div class="weather-grid">
+                <div class="weather-card current">
+                    <h3>Current</h3>
+                    <div class="temp" id="currentTemp">--°C</div>
+                    <div class="condition" id="currentCondition">--</div>
+                    <div class="details">
+                        <span id="humidity">--%</span>
+                        <span id="wind">-- km/h</span>
+                    </div>
+                </div>
+                <div class="weather-card forecast">
+                    <h3>3-Day Forecast</h3>
+                    <div id="forecastDays"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2022-26 CropCare. All rights reserved. | For Farmer purposes only</p>
+        </div>
+    </footer>
+
+    <script src="Crop.js"></script>
+</body>
+</html>
